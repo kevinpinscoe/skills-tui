@@ -109,6 +109,11 @@ cd skills-tui
 make install   # installs to ~/.local/bin/skills
 ```
 
+### Maintainers
+
+The post-merge release procedure — tagging, verifying the published assets, and installing
+on each host — is in [RUNBOOK.md](RUNBOOK.md).
+
 ## Usage
 
 ```

@@ -178,13 +178,13 @@ dpkg -S "$(command -v skills)"      # Debian: from a package?
 | Host | Install method |
 | --- | --- |
 | FLDW (Fedora, x86-64) | RPM, with `/etc/yum.repos.d/kevinpinscoe.repo` configured. `sudo dnf upgrade --refresh skills-tui`. If the repo has not picked up the release yet, install the verified asset: `sudo dnf install ./skills-tui_X.Y.Z_linux_amd64.rpm` |
-| Mac (`work-macbook`, Apple Silicon) | If `brew list --cask skills-tui` succeeds: `brew upgrade --cask skills-tui`. Otherwise, install the verified `skills-darwin-arm64` over the current binary: `install -m 0755 skills-darwin-arm64 ~/.local/bin/skills`. If Gatekeeper blocks it, see [README.md](README.md#macos-gatekeeper) |
+| Mac (`work-macbook`, Apple Silicon) | Loose binary at `~/.local/bin/skills`; the Homebrew cask is not installed there and is not used (`brew list --cask skills-tui` fails). Back up the current binary, then copy the verified asset over it: `cp ~/.local/bin/skills ~/tmp/skills-vX.Y.Z/skills.prev.bak && cp skills-darwin-arm64 ~/.local/bin/skills`. Copying onto the existing file keeps its mode and owner; use `install -m 0755 skills-darwin-arm64 ~/.local/bin/skills` only for a first install. The ad-hoc-signed v4.0.1 asset ran without a Gatekeeper prompt; if Gatekeeper blocks it, see [README.md](README.md#macos-gatekeeper) |
 | `mac-container` (Fedora, aarch64) | Same as the FLDW, with the `linux_arm64` RPM, or the `skills-linux-arm64` binary if it is not package-installed. Confirm with `uname -m` first |
 | `core` (Debian Trixie, arm64) | If the `kevinpinscoe` apt source is configured: `sudo apt update && sudo apt install --only-upgrade skills-tui`. Otherwise `sudo apt install ./skills-tui_X.Y.Z_linux_arm64.deb`, or the `skills-linux-arm64` binary if it is not package-installed |
 
-Only the FLDW row has been run end to end (v4.0.1, APP-104). The Mac, `mac-container` and
-`core` rows are confirmed by APP-105, APP-106 and APP-107. Update this table from what those
-issues find.
+The FLDW row has been run end to end (v4.0.1, APP-104), and so has the Mac row (v4.0.1,
+APP-105, 2026-12-08). The `mac-container` and `core` rows are confirmed by APP-106 and APP-107.
+Update this table from what those issues find.
 
 ---
 
